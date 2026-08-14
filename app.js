@@ -1,7 +1,5 @@
 import {
   works,
-  people,
-  terms,
   eras,
   questions,
   traditions,
@@ -23,6 +21,7 @@ import {
   filterWorks,
   searchWorks,
   searchPeople,
+  groupPeopleByLetter,
   searchTerms,
   atlasCounts,
   dailyWork,
@@ -38,6 +37,7 @@ import {
   getPath,
   getRegion
 } from "./corpus.js";
+import { parseHash, letterId } from "./route.js";
 
 const THEME_KEY = "long-conversation-theme";
 const stage = document.getElementById("stage");
@@ -62,12 +62,10 @@ function yearLabel(work) {
   return formatYear(work.year, work.yearNote);
 }
 
-function parseHash() {
-  const raw = (location.hash || "#/").replace(/^#/, "") || "/";
-  const [pathPart, queryPart = ""] = raw.split("?");
-  const parts = pathPart.split("/").filter(Boolean);
-  const query = Object.fromEntries(new URLSearchParams(queryPart));
-  return { parts, query };
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function href(path, query) {
@@ -343,20 +341,31 @@ function renderPeople(query) {
   setNav("people");
   const q = query.q || "";
   const list = searchPeople(q);
-  const letters = [...new Set(people.map((person) => person.sortName[0]))].sort();
+  const groups = groupPeopleByLetter(list);
+  const active = String(query.letter || "").toUpperCase();
   stage.innerHTML = `
     <p class="kicker">Index</p>
     <h1>People</h1>
     <p class="lede">${list.length} voices. A name is a door to the works, not a biography in full.</p>
     <section class="panel">
-      <div class="letters">
-        ${letters.map((letter) => `<a class="letter" href="#letter-${letter}">${letter}</a>`).join("")}
+      <div class="letters" role="navigation" aria-label="Jump to a letter">
+        ${groups.map(([letter]) => `<button type="button" class="letter${letter === active ? " is-on" : ""}" data-letter="${letter}">${letter}</button>`).join("")}
       </div>
-      <div class="card-grid">
-        ${list.map((person) => `<div id="letter-${person.sortName[0]}">${personCard(person)}</div>`).join("")}
-      </div>
+      ${groups.map(([letter, members]) => `
+        <section class="letter-block" id="${letterId(letter)}" aria-labelledby="heading-${letterId(letter)}">
+          <h2 class="letter-head" id="heading-${letterId(letter)}">${letter}</h2>
+          <div class="card-grid">${members.map((person) => personCard(person)).join("")}</div>
+        </section>`).join("")}
     </section>
   `;
+  stage.querySelector(".letters")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-letter]");
+    if (!button) return;
+    scrollToId(letterId(button.dataset.letter));
+  });
+  if (active) {
+    requestAnimationFrame(() => scrollToId(letterId(active)));
+  }
 }
 
 function renderQuestions() {
@@ -600,7 +609,7 @@ function renderMissing(message) {
 
 function route() {
   suggestionBox.hidden = true;
-  const { parts, query } = parseHash();
+  const { parts, query } = parseHash(location.hash);
   const [head, a, b] = parts;
   if (!head) return renderHome();
   if (head === "atlas") return renderAtlas();
@@ -653,6 +662,11 @@ function goSuggestion(button) {
 }
 
 function bind() {
+  document.getElementById("skip-link")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    stage.focus();
+    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   themeBtn.addEventListener("click", () => {
     applyTheme(document.documentElement.dataset.theme === "ink" ? "parchment" : "ink");
   });

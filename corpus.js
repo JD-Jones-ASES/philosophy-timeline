@@ -197,10 +197,22 @@ export function searchWorks(query, list = works) {
 export function searchPeople(query) {
   const tokens = tokenize(query);
   if (!tokens.length) return [...people].sort((a, b) => a.sortName.localeCompare(b.sortName));
-  return people.filter((person) => {
-    const haystack = `${person.name} ${person.blurb} ${person.place}`.toLowerCase();
-    return tokens.every((token) => haystack.includes(token));
-  });
+  return people
+    .filter((person) => {
+      const haystack = `${person.name} ${person.blurb} ${person.place}`.toLowerCase();
+      return tokens.every((token) => haystack.includes(token));
+    })
+    .sort((a, b) => a.sortName.localeCompare(b.sortName));
+}
+
+export function groupPeopleByLetter(list) {
+  const groups = new Map();
+  for (const person of list) {
+    const letter = String(person.sortName || person.name || "?").charAt(0).toUpperCase();
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(person);
+  }
+  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
 
 export function searchTerms(query) {

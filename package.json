@@ -4,7 +4,7 @@
   "type": "module",
   "description": "A map of arguments across time: works, questions, traditions, and encounters.",
   "scripts": {
-    "test": "node --test test/corpus.test.js",
+    "test": "node --test test/*.test.js",
     "start": "python3 -m http.server 8080"
   }
 }

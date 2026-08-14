@@ -493,6 +493,19 @@ h3 {
   margin: 0.6rem 0 0.9rem;
 }
 
+.letter-block {
+  scroll-margin-top: 1.2rem;
+}
+
+.letter-block + .letter-block {
+  margin-top: 1.4rem;
+}
+
+.letter-head {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+
 .btn {
   appearance: none;
   border: 1px solid transparent;
