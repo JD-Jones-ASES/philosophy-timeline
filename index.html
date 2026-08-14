@@ -1,148 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Philosophy Timeline Explorer</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Long Conversation</title>
+  <meta name="description" content="A map of arguments across time. Enter by century, question, tradition, encounter, or a guided path.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Philosophy Timeline Explorer</h1>
-            <p class="subtitle">Discover the evolution of philosophical thought through time</p>
-        </header>
+  <a class="skip-link" href="#stage">Skip to content</a>
 
-        <div class="controls">
-            <div class="time-selector">
-                <label for="start-year">Start Year:</label>
-                <input type="number" id="start-year" value="-600" min="-600" max="2030" step="1">
-                
-                <label for="end-year">End Year:</label>
-                <input type="number" id="end-year" value="2030" min="-600" max="2030" step="1">
-            </div>
-            
-            <div class="search-container">
-    <div class="search-input-wrapper">
-        <input type="text" id="keyword-search" placeholder="Search titles, authors, tags, or content...">
-        <div id="search-suggestions" class="search-suggestions"></div>
-    </div>
-    <button id="search-btn">Search Timeline</button>
-    <button id="random-btn" class="secondary-btn">Random Title</button>
-    <button id="clear-btn" class="secondary-btn">Clear All</button>
-    <button id="advanced-search-btn" class="secondary-btn">Advanced</button>
-</div>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="sky"></div>
+    <svg class="rule" viewBox="0 0 1200 200" preserveAspectRatio="none">
+      <line class="spine" x1="40" y1="120" x2="1160" y2="120"/>
+      <g class="ticks">
+        <line x1="80" y1="108" x2="80" y2="132"/>
+        <line x1="220" y1="112" x2="220" y2="128"/>
+        <line x1="360" y1="108" x2="360" y2="132"/>
+        <line x1="500" y1="112" x2="500" y2="128"/>
+        <line x1="640" y1="108" x2="640" y2="132"/>
+        <line x1="780" y1="112" x2="780" y2="128"/>
+        <line x1="920" y1="108" x2="920" y2="132"/>
+        <line x1="1060" y1="112" x2="1060" y2="128"/>
+      </g>
+    </svg>
+  </div>
 
-            <div class="filter-section">
-                <div class="quick-filters">
-                    <h3>Time Periods:</h3>
-                    <button class="filter-btn" data-period="ancient">Ancient (-600 to 500)</button>
-                    <button class="filter-btn" data-period="medieval">Medieval (500-1400)</button>
-                    <button class="filter-btn" data-period="renaissance">Renaissance (1400-1650)</button>
-                    <button class="filter-btn" data-period="enlightenment">Enlightenment (1650-1800)</button>
-                    <button class="filter-btn" data-period="modern">Modern (1800-1950)</button>
-                    <button class="filter-btn" data-period="contemporary">Contemporary (1950-2030)</button>
-                </div>
+  <div class="app">
+    <header class="masthead">
+      <div class="masthead-row">
+        <p class="eyebrow">A timeline of arguments</p>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch theme">
+          <span class="theme-mark"></span>
+          <span id="theme-label">Parchment</span>
+        </button>
+      </div>
+      <a class="wordmark" href="#/">The Long Conversation</a>
+      <p class="lede">Works sit along a table that does not end. Sit by a century, pull a question through time, or listen to two voices who refused each other — and still belong at the same meal.</p>
 
-                <div class="tag-filters" id="tag-filters">
-					<h3 class="collapsible-header" id="tag-header">
-						Filter by Tags: 
-						<span class="toggle-icon rotated">▼</span>
-					</h3>
-					<div class="tag-checkboxes collapsible-content collapsed" id="tag-checkboxes"></div>
-				</div>
-            </div>
-        </div>
+      <form class="search-bar" id="search-form" role="search">
+        <label class="field grow">
+          Search
+          <input id="search-input" type="search" placeholder="A title, a name, a claim…" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions">
+        </label>
+        <button type="submit" class="btn primary">Find</button>
+        <div id="search-suggestions" class="suggestions" hidden></div>
+      </form>
 
-        <!-- Advanced Search Modal -->
-        <div id="advanced-modal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Advanced Search</h2>
-                    <span class="modal-close">&times;</span>
-                </div>
-                <div class="modal-body">
-                    <div class="advanced-option">
-                        <label>Title contains:</label>
-                        <input type="text" id="adv-title">
-                    </div>
-                    <div class="advanced-option">
-                        <label>Author contains:</label>
-                        <input type="text" id="adv-author">
-                    </div>
-                    <div class="advanced-option">
-                        <label>Summary contains:</label>
-                        <input type="text" id="adv-summary">
-                    </div>
-                    <div class="advanced-option">
-                        <label>Exclude works before:</label>
-                        <input type="number" id="adv-exclude-before" min="-600" max="2030">
-                    </div>
-                    <div class="advanced-option">
-                        <label>Exclude works after:</label>
-                        <input type="number" id="adv-exclude-after" min="-600" max="2030">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button id="apply-advanced">Apply Filters</button>
-                    <button id="reset-advanced" class="secondary-btn">Reset</button>
-                </div>
-            </div>
-        </div>
+      <nav class="site-nav" aria-label="Ways in">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/atlas" data-nav="atlas">Atlas</a>
+        <a href="#/river" data-nav="river">River</a>
+        <a href="#/questions" data-nav="questions">Questions</a>
+        <a href="#/encounters" data-nav="encounters">Encounters</a>
+        <a href="#/paths" data-nav="paths">Paths</a>
+        <a href="#/lexicon" data-nav="lexicon">Lexicon</a>
+        <a href="#/people" data-nav="people">People</a>
+      </nav>
+    </header>
 
-        <div class="timeline-container">
-            <div id="timeline" class="timeline"></div>
-        </div>
+    <main id="stage" tabindex="-1"></main>
 
-        <div class="info-panel" id="info-panel">
-            <div class="info-content">
-                <button class="close-btn" id="close-info">&times;</button>
-                <div id="info-text"></div>
-            </div>
-        </div>
-
-        <div class="stats-panel">
-            <div class="stat">
-                <span class="stat-number" id="works-count">0</span>
-                <span class="stat-label">Works Found</span>
-            </div>
-            <div class="stat">
-                <span class="stat-number" id="concepts-count">0</span>
-                <span class="stat-label">Related Concepts</span>
-            </div>
-        </div>
-    </div>
-
-<footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="https://github.com/jd-jones-ases/philosophy-timeline" target="_blank" class="footer-link">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    View on GitHub
-                </a>
-                <a href="https://paypal.me/jdjonestexas" target="_blank" class="footer-link">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-						<path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106z" fill="#009cde"/>
-						<path d="M14.146 6.917a2.96 2.96 0 0 0-.077-.437c-.292-1.867-.998-3.138-2.012-4.287C10.921.543 8.913 0 6.343 0H-1.117c-.524 0-.968.382-1.05.9L-5.274 20.007a.641.641 0 0 0 .633.74h4.606l1.12-7.106c.082-.518.526-.9 1.05-.9h2.19c4.298 0 7.664-1.747 8.647-6.797z" fill="#012169"/>
-					</svg>
-                    Support this project
-                </a>
-            </div>
-            
-            <div class="footer-info">
-                <p class="footer-disclaimer">
-                    <strong>AI-Generated Content:</strong> This timeline and summaries were created with AI assistance. 
-                    While efforts have been made to ensure accuracy, please verify information for academic or professional use.
-                </p>
-                <p class="footer-copyright">
-                    © 2025 JD Jones. Open source project for educational purposes.
-                </p>
-            </div>
-        </div>
+    <footer class="site-footer">
+      <p>Open-source timeline. MIT License. Kept in this browser; nothing is sent anywhere.</p>
+      <p><a href="https://github.com/JD-Jones-ASES/philosophy-timeline">Source</a></p>
     </footer>
+  </div>
 
-    <script src="script.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
