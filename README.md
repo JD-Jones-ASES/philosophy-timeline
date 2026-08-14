@@ -1,113 +1,57 @@
-# Philosophy Timeline Explorer
+# The Long Conversation
 
-An interactive web application for exploring the evolution of philosophical thought through time. Discover major philosophical works, concepts, and thinkers from ancient times to the present day.
+A dependency-free map of arguments across time. Two hundred works sit along a table that does not end. Enter by an atlas of questions and ages, walk the chronological river, sit with a paired encounter, or take a guided path.
 
-## Features
+This is a rebuild of an older single-page timeline. The subject is still a digest of philosophical and political thought. The form is an explorer, not a reading room — other projects already carry annotated texts.
 
-### Timeline Exploration
-- **Interactive Timeline**: Browse philosophical works chronologically from 600 BCE to 2030 CE
-- **Time Period Filters**: Quick filters for Ancient, Medieval, Renaissance, Enlightenment, Modern, and Contemporary periods
-- **Custom Date Ranges**: Set specific start and end years for focused exploration
+## Try it
 
-### Search & Discovery
-- **Keyword Search**: Search across titles, authors, tags, and content with auto-suggestions
-- **Advanced Search**: Filter by specific criteria including title, author, summary, and date exclusions
-- **Tag-Based Filtering**: Explore works by philosophical movements, themes, and concepts
-- **Random Discovery**: Find random philosophical works to expand your knowledge
+Open `index.html` in a browser, or serve the folder:
 
-### Rich Content
-- **250+ Philosophical Works**: Curated collection of essential texts from major philosophers
-- **Comprehensive Summaries**: Accessible descriptions written for students and curious minds
-- **Philosophical Concepts**: Integrated dictionary of key philosophical terms and ideas
-- **Author & Movement Tags**: Organized by schools of thought, time periods, and themes
-
-### User Experience
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Detailed Work Information**: Click any work to see full details and related concepts
-- **Interactive Statistics**: Live count of filtered works and related concepts
-- **Modern UI**: Clean, intuitive interface with smooth animations
-
-### Prerequisites
-- A modern web browser
-- Local web server (for development) or web hosting
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/jd-jones-ases/philosophy-timeline.git
-cd philosophy-timeline
+python3 -m http.server 8080
 ```
 
-2. Serve the files using a local web server:
+Then visit `http://localhost:8080`.
+
+1. The **atlas** is an eight-by-eight grid: perennial questions down the side, ages across the top. A cell opens the river at that crossing.
+2. The **river** is the chronological spine. Narrow it by age, question, tradition, or region.
+3. **Questions** keep one problem in view from the first fragments to the last essays.
+4. **Encounters** seat two voices at full strength and name the shared ground. No winner is declared.
+5. **Paths** are prepared sittings: a first table, the city, knowing, two shores, how to live, market and state, after the break.
+6. The **lexicon** and **people** index are doors back into the same works.
+7. **Today’s seat** is seeded from the calendar date, so every machine sees the same work that day.
+
+Parchment and ink palettes stay in `localStorage` on that browser. Nothing is sent anywhere.
+
+The site is anonymous. The license is in this file and in `LICENSE`.
+
+## What is on the table
+
+The digest is written for a serious high-school or first-year reader. Claims are stated in the thinker’s own direction, including voices often placed on the political left and on the political right. Hot-button racial and gender controversies are left to other rooms.
+
+The atlas is a map, not a substitute for the books.
+
+## Files
+
+```
+index.html      Chrome, search, and the stage
+app.js          Routes and views
+corpus.js       Search, filters, relations, daily seat
+data/           Works, people, terms, eras, questions, encounters, paths
+styles.css      Library theme
+favicon.svg     App icon
+test/           Node tests for corpus.js
+```
+
+## Tests
+
+Node 18+ is enough. No install step.
+
 ```bash
-# Using Python 3
-python -m http.server 8000
-
-# Using Node.js (if you have http-server installed)
-npx http-server
-
-# Using PHP
-php -S localhost:8000
+npm test
 ```
-
-3. Open your browser and navigate to `http://localhost:8000`
-
-### File Structure
-```
-philosophy-timeline/
-├── index.html              # Main HTML file
-├── styles.css              # CSS styles
-├── script.js               # JavaScript functionality
-├── data/
-│   ├── writings.json       # Philosophical works database
-│   └── dictionary.json     # Philosophical concepts dictionary
-├── README.md
-└── LICENSE
-```
-
-## Contributing
-
-Contributions are welcome! Here are some ways you can help:
-
-- **Add New Works**: Suggest additional philosophical texts to include
-- **Improve Summaries**: Enhance existing descriptions for clarity and accuracy
-- **Fix Issues**: Report bugs or submit fixes
-- **Enhance Features**: Propose new functionality or UI improvements
-
-Please feel free to open issues or submit pull requests.
-
-## Educational Use
-
-This project is designed for:
-- **Students**: High school and college students studying philosophy
-- **Educators**: Teachers looking for interactive educational tools
-- **Self-Learners**: Anyone interested in exploring philosophical thought
-- **Researchers**: Quick reference for philosophical works and concepts
-
-## Technical Details
-
-- **Frontend Only**: Pure HTML, CSS, and JavaScript - no backend required
-- **Responsive Design**: Works on all device sizes
-- **Modern Browser Support**: Uses ES6+ features
-- **JSON Data**: Easy to extend and modify content
-- **Performance Optimized**: Efficient filtering and search algorithms
-
-## Disclaimer
-
-This timeline includes AI-generated content and summaries. While efforts have been made to ensure accuracy, please verify information for academic or professional use. The summaries are designed to be accessible introductions rather than comprehensive scholarly analyses.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-**JD Jones** - [GitHub](https://github.com/jd-jones-ases)
-
-## Support
-
-If you find this project useful, consider:
-- ⭐ Starring the repository on GitHub
-- 🐛 Reporting bugs or requesting features
-- 💝 [Supporting the project](https://paypal.me/jdjonestexas)
+MIT License. Copyright (c) 2025-2026 JD Jones. See [LICENSE](LICENSE).
